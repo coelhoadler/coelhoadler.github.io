@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Portfólio de Adler Coelho — Desenvolvedor Front-End Angular especialista em acessibilidade, Web Vitals e Clean Architecture.">
+    content="Portfólio de Adler Coelho (@coelhoadler) — Desenvolvedor Front-End Angular especialista em acessibilidade,
+    Web Vitals e Clean Architecture.">
     <meta name="author" content="Adler Coelho">
+    <link rel="canonical" href="https://coelhoadler.github.io/">
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -14,22 +16,39 @@
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-    <!-- Schema.org WebSite (Google Site Name & Search) -->
+    <!-- Schema.org WebSite & Person (Google Site Name & Search) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Adler Coelho",
-      "alternateName": ["coelhoadler", "Adler Coelho - Portfolio"],
-      "url": "https://coelhoadler.github.io/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Adler Coelho",
+          "alternateName": ["coelhoadler", "Adler Coelho - Portfolio"],
+          "url": "https://coelhoadler.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Adler Coelho",
+          "alternateName": "coelhoadler",
+          "url": "https://coelhoadler.github.io/",
+          "image": "https://coelhoadler.github.io/assets/perfil.png",
+          "jobTitle": "Senior Front-End Developer",
+          "sameAs": [
+            "https://github.com/coelhoadler",
+            "https://www.linkedin.com/in/adlercoelhosantos/"
+          ]
+        }
+      ]
     }
     </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Adler Coelho | Senior Front-End Developer">
+    <meta property="og:title" content="Adler Coelho (@coelhoadler) | Senior Front-End Developer">
     <meta property="og:description"
-        content="Portfólio de Adler Coelho — Desenvolvedor Front-End Angular especialista em acessibilidade, Web Vitals e Clean Architecture.">
+    content="Portfólio de Adler Coelho (@coelhoadler) — Desenvolvedor Front-End Angular especialista em acessibilidade,
+    Web Vitals e Clean Architecture.">
     <meta property="og:image" content="https://coelhoadler.github.io/assets/perfil.png">
     <meta property="og:url" content="https://coelhoadler.github.io/">
     <meta property="og:locale" content="pt_BR">
@@ -37,9 +56,9 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Adler Coelho | Senior Front-End Developer">
+    <meta name="twitter:title" content="Adler Coelho (@coelhoadler) | Senior Front-End Developer">
     <meta name="twitter:description"
-        content="Portfólio de Adler Coelho — Angular, TypeScript, Acessibilidade e Web Vitals.">
+    content="Portfólio de Adler Coelho (@coelhoadler) — Angular, TypeScript, Acessibilidade e Web Vitals.">
     <meta name="twitter:image" content="https://coelhoadler.github.io/assets/perfil.png">
 
     <!-- Google Analytics -->
@@ -51,7 +70,7 @@
         gtag('config', 'G-24SZCF31B0');
     </script>
 
-    <title>Adler Coelho | Senior Front-End Developer</title>
+    <title>Adler Coelho (@coelhoadler) | Senior Front-End Developer</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -301,7 +320,7 @@
                     </div>
 
                     <!-- Title -->
-                    <h1 id="hero-title" class="text-3xl font-bold leading-tight anim-fade-in anim-delay-2"
+                        id="hero-title-mobile" class="text-3xl font-bold leading-tight anim-fade-in anim-delay-2"
                         data-i18n-html="heroTitle">
                         Olá, eu sou <strong class="efeito-escrita text-gradient">Adler</strong><span
                             class="animate-blink" style="color: var(--accent);">_</span>
@@ -737,7 +756,7 @@
     <footer role="contentinfo" class="text-center py-10 px-4 border-t text-sm"
         style="border-color: var(--border); color: var(--text-muted);">
         <p class="font-mono">
-            &copy; <span id="year"></span> Adler Coelho.
+            &copy; <span id="year"></span> Adler Coelho (@coelhoadler).
             <span data-i18n="footerText">Feito com HTML semântico e acessível.</span>
         </p>
         <div class="flex justify-center gap-4 mt-3">
