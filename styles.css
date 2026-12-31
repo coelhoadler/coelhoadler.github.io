@@ -59,8 +59,39 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Smooth Theme Transition (GPU View Transitions + Fallback) ---- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: normal;
+}
+
+.theme-transitioning body,
+.theme-transitioning .nav-glass,
+.theme-transitioning .bottom-nav,
+.theme-transitioning .metric-card,
+.theme-transitioning .project-card,
+.theme-transitioning .skill-chip,
+.theme-transitioning .btn-outline,
+.theme-transitioning .section-divider,
+.theme-transitioning footer {
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#theme-icon {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#theme-toggle:active #theme-icon {
+  transform: scale(0.85) rotate(-15deg);
 }
 
 h1,
@@ -315,6 +346,7 @@ pre,
   filter: blur(80px);
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
 
 .hero-orb-1 {
@@ -674,6 +706,11 @@ pre,
 
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
 
   *,
   *::before,

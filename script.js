@@ -9,17 +9,45 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let themeTransitionTimer = null;
 
-function setTheme(dark) {
+function setTheme(dark, lang = 'pt') {
     document.documentElement.classList.toggle('dark', dark);
     if (themeIcon) themeIcon.textContent = dark ? '☀️' : '🌙';
-    themeToggle?.setAttribute('aria-label',
-        dark ? 'Alternar para modo claro' : 'Alternar para modo escuro'
-    );
+    const label = lang === 'en'
+        ? (dark ? 'Switch to light mode' : 'Switch to dark mode')
+        : (dark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+    themeToggle?.setAttribute('aria-label', label);
     localStorage.setItem('theme', dark ? 'dark' : 'light');
 }
 
-// Inicializar tema
+function transitionTheme(dark) {
+    const lang = localStorage.getItem('lang') || 'pt';
+
+    if (prefersReducedMotion.matches) {
+        setTheme(dark, lang);
+        return;
+    }
+
+    // View Transitions API: cross-fade suave na GPU sem repaints pesados
+    if (typeof document.startViewTransition === 'function') {
+        document.startViewTransition(() => {
+            setTheme(dark, lang);
+        });
+        return;
+    }
+
+    // Fallback sincronizado para navegadores sem View Transitions
+    clearTimeout(themeTransitionTimer);
+    document.documentElement.classList.add('theme-transitioning');
+    setTheme(dark, lang);
+    themeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+    }, 460);
+}
+
+// Inicializar tema (sem animação no carregamento)
 const savedTheme = localStorage.getItem('theme');
 if (savedTheme) {
     setTheme(savedTheme === 'dark');
@@ -28,11 +56,11 @@ if (savedTheme) {
 }
 
 themeToggle?.addEventListener('click', () => {
-    setTheme(!document.documentElement.classList.contains('dark'));
+    transitionTheme(!document.documentElement.classList.contains('dark'));
 });
 
 prefersDark.addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) setTheme(e.matches);
+    if (!localStorage.getItem('theme')) transitionTheme(e.matches);
 });
 
 // ── i18n ──────────────────────────────────────────
@@ -62,6 +90,9 @@ const translations = {
         meuMercadinSubtitle: 'O mercado no seu bolso',
         meuMercadinDesc: 'Aplicativo de lista de compras inteligente e controle de gastos no supermercado, com cálculo em tempo real no carrinho e histórico de preços para planejar suas compras com economia.',
         meuMercadinLink: 'Acessar site',
+        solisSubtitle: 'Gerencie seus treinos e acompanhe sua evolução',
+        solisDesc: 'Aplicativo fitness pensado para transformar a forma como você gerencia seus treinos. Monte rotinas por dia da semana, use timer de descanso, registre recordes pessoais (PR) e acompanhe sua evolução corporal com facilidade.',
+        solisLink: 'Acessar site',
         githubBtn: 'Ver código',
         contactTitle: 'Contato',
         contactCTA: 'Vamos construir algo juntos?',
@@ -101,6 +132,9 @@ const translations = {
         meuMercadinSubtitle: 'The grocery store in your pocket',
         meuMercadinDesc: 'Smart shopping list and grocery spending control app, featuring real-time cart calculation and price history to help you plan your purchases and save money.',
         meuMercadinLink: 'Access site',
+        solisSubtitle: 'Manage your workouts and track your progress',
+        solisDesc: 'A fitness app built to transform how you manage your workouts. Create weekly routines, use a built-in rest timer, log personal records (PRs), and track your body progress with ease.',
+        solisLink: 'Access site',
         githubBtn: 'View code',
         contactTitle: 'Contact',
         contactCTA: 'Let\'s build something together?',
